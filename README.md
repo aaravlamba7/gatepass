@@ -2,6 +2,11 @@
 
 Campus Gate Pass has separate student, visitor, guard, and admin pages. Students use a saved QR pass. Visitors request access, wait for admin approval, then receive a time-limited QR pass. Guards record entry and exit.
 
+## Live project
+
+- Website: https://aaravlamba7.github.io/gatepass/
+- Submission branch: `UpdateV1` (GitHub Pages publishes this branch from its root directory).
+
 ## Visitor flow
 
 1. A visitor enters their name, contact number, host, purpose, requested duration, and a private access code.
