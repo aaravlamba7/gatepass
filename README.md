@@ -28,6 +28,21 @@ Campus Gate Pass has separate student, visitor, guard, and admin pages. Students
 
 The project follows the required layout: `index.html`, `pages/`, `css/`, and `js/`.
 
+## Code walkthrough
+
+- Student sign-in, registration, QR display, and guard camera setup: `index.html` and `js/app.js`.
+- Visitor request and request-status screen: `pages/visitor.html` and `js/visitor-app.js`.
+- Admin approval queue: `pages/admin.html` and `js/visitor-app.js`.
+- Guard visitor scan and entry/exit recording: `pages/guard.html` and `js/visitor-guard.js`.
+- Shared colors, layout, buttons, and responsive rules: `css/style.css`.
+- Database tables and access-controlled functions: `database/visitor_pass_migration.sql`.
+
+For a short live walkthrough, submit a visitor request, approve it in the admin page, then scan its QR at the guard page. The guard confirms the visitor's photo ID before recording Entry or Exit. Do not use real visitor contact details for a classroom demonstration.
+
+## Future scope
+
+Possible next improvements include checking student and host details against an official campus roster, adding separate authorized staff accounts, exporting gate-movement reports, and sending approval notifications. These are future ideas; this prototype does not include them. GPS tracking is not included.
+
 The guard camera uses the bundled `html5-qrcode` 2.3.8 library in `js/html5-qrcode.min.js`, so scanning does not depend on a third-party CDN loading. Its Apache 2.0 license is included as `js/HTML5_QR_CODE_LICENSE.txt`. The camera starts only after the guard taps a scan button; the host must use HTTPS and the guard must allow camera access. Student scans suggest Entry when the status is OUT and Exit when the status is IN. The guard checks the physical college ID and confirms the movement before it is saved.
 
 ## Security notes
