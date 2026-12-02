@@ -18,6 +18,8 @@ The visitor feature handles contact details. Before using it with real visitors,
 
 The guard PIN must be at least 8 characters. The admin passphrase must be at least 12 characters.
 
+If the admin login rejects the passphrase, use `database/reset_admin_passphrase.sql`: replace its placeholder with a private passphrase of 12+ characters and run the whole file in Supabase SQL Editor. Then sign in using that new admin passphrase (it is different from the guard PIN). Do not commit a filled-in copy of the reset script.
+
 ```sql
 insert into public.guards (username, pin_hash)
 values ('Main Gate Guard', extensions.crypt('REPLACE_WITH_PRIVATE_8PLUS_GUARD_PIN', extensions.gen_salt('bf')))

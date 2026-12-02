@@ -387,8 +387,12 @@ begin
   if length(coalesce(p_pin, '')) < 12 then
     return jsonb_build_object('ok', false, 'error', 'Admin PIN is not configured or is too short.');
   end if;
-  select * into v_admin from public.visitor_admins where active order by id limit 1;
-  if not found or extensions.crypt(coalesce(p_pin, ''), v_admin.pin_hash) <> v_admin.pin_hash then
+  -- Match the passphrase against every active admin. Updating Campus Admin
+  -- must still work if an older active admin row exists.
+  select * into v_admin from public.visitor_admins
+  where active and extensions.crypt(coalesce(p_pin, ''), pin_hash) = pin_hash
+  order by id limit 1;
+  if not found then
     return jsonb_build_object('ok', false, 'error', 'Admin PIN is incorrect or not configured.');
   end if;
   v_token := gen_random_uuid();

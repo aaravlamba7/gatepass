@@ -224,7 +224,7 @@ function initAdminPage() {
     const button = loginForm.querySelector("button[type=submit]");
     button.disabled = true;
     try {
-      const result = await visitorRpc("visitor_admin_login", { p_pin: document.getElementById("admin-pin-input").value });
+      const result = await visitorRpc("visitor_admin_login", { p_pin: document.getElementById("admin-pin-input").value.trim() });
       localStorage.setItem(adminSessionKey, result.sessionToken);
       loginForm.reset();
       clearVisitorMessage("admin-login-message");
